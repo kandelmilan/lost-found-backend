@@ -17,6 +17,8 @@ const { notFound, errorHandler } = require('./middlewares/errorHandler');
 
 const app = express();
 
+//running in production behind a reverse proxy like Nginx, so that req.ip and secure cookies work correctly.
+
 // Behind Nginx / a hosting proxy in production, so req.ip and secure cookies work.
 if (env.isProduction) app.set('trust proxy', 1);
 app.disable('x-powered-by');
@@ -109,6 +111,7 @@ app.use(
   }),
   require('./routes/admin'),
 );
+// app.use('/admin/static', express.static(path.join(__dirname, 'public'), { maxAge: env.isProduction ? '7d' : 0 }));
 
 app.get('/', (req, res) => {
   res.json({ success: true, message: 'Lost & Found API', data: { docs: '/api-docs', admin: '/admin' } });
